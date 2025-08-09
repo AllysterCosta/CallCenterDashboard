@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.parent {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(6, .1fr);
+    gap: 8px;
+    padding: 10px;
+}
+
+.parent>div {
+    background-color: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Grid areas */
+.div1 {
+    grid-column: span 5;
+}
+
+.div2 {
+    grid-column: span 5;
+    grid-row-start: 2;
+}
+
+.div3 {
+    grid-column: span 2;
+    grid-row: span 3;
+    grid-row-start: 3;
+}
+
+.div4 {
+    grid-column: span 2;
+    grid-row: span 2;
+    grid-column-start: 1;
+    grid-row-start: 4;
+}
+
+.div5 {
+    grid-column: span 2;
+    grid-row: span 5;
+    grid-column-start: 4;
+    grid-row-start: 3;
+}
+
+.div6 {
+    grid-row: span 5;
+    grid-column-start: 5;
+    grid-row-start: 3;
+}
+
+.div7 {
+    grid-column: span 5;
+    grid-row-start: 6;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.card {
+    background-color: #eef;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Comparison columns */
+.comparison-columns {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+}

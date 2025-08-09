@@ -1,0 +1,32 @@
+{
+    "TMA": {
+        "basica": "≤ 12 min",
+        "meta": "≤ 10 min",
+        "super": "≤ 8 min"
+    },
+    "TMIA": {
+        "basica": "≤ 50 seg",
+        "meta": "≤ 40 seg",
+        "super": "≤ 30 seg"
+    },
+    "Qualidade": {
+        "basica": "≥ 85%",
+        "meta": "≥ 90%",
+        "super": "≥ 95%"
+    },
+    "Retenção": {
+        "basica": "≥ 65%",
+        "meta": "≥ 75%",
+        "super": "≥ 90%"
+    },
+    "NPS": {
+        "basica": "≥ 4,5",
+        "meta": "≥ 4,7",
+        "super": "≥ 4,9"
+    },
+    "Upgrade": {
+        "basica": "≥ 25",
+        "meta": "≥ 35",
+        "super": "≥ 45"
+    }
+}

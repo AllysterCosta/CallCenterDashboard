@@ -1,0 +1,20 @@
+{
+    "supervisores": {
+        "Maria Silva": {
+            "equipe": "callcenter",
+            "operadores": [
+                "João Souza",
+                "Paulo Lima",
+                "Fernanda Alves"
+            ]
+        },
+        "Lucas Almeida": {
+            "equipe": "chat",
+            "operadores": [
+                "Ana Costa",
+                "Bruno Santos",
+                "Carla Mendes"
+            ]
+        }
+    }
+}

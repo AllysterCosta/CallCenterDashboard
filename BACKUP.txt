@@ -1,0 +1,46 @@
+// scripts/dashboard.js
+
+// Aguarda o DOM carregar antes de iniciar o gráfico
+document.addEventListener("DOMContentLoaded", () => {
+  const canvas = document.getElementById("monthlyComparisonChart");
+
+  if (!canvas) {
+    console.warn("Canvas para gráfico não encontrado.");
+    return;
+  }
+
+  const ctx = canvas.getContext("2d");
+  const monthlyChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['TMA', 'TMIA', 'Qualidade', 'Retenção', 'NPS', 'Upgrade'],
+      datasets: [
+        {
+          label: 'Mês Anterior',
+          data: [10, 12, 90, 75, 60, 15], // valores simulados
+          backgroundColor: 'rgba(59, 130, 246, 0.6)' // Azul claro
+        },
+        {
+          label: 'Mês Atual',
+          data: [8, 11, 92, 78, 65, 18], // valores simulados
+          backgroundColor: 'rgba(34, 197, 94, 0.6)' // Verde claro
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: { enabled: true },
+        title: {
+          display: false
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+});

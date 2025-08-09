@@ -1,0 +1,81 @@
+
+  /* =============================================================================== */
+  // Renderizar metas
+  function renderMetasCards(metasParaRender) {
+    const goalsList = document.getElementById("goalsList");
+    goalsList.innerHTML = "";
+
+    for (const indicador in metasParaRender) {
+      const meta = metasParaRender[indicador];
+
+      let metasHTML = "";
+      for (const key of orderedKeys) {
+        const value = meta[key];
+        metasHTML += `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              ${iconMap[key]}
+              <span class="capitalize">${key}</span>
+            </div>
+            <span 
+              class="editable-value cursor-pointer text-gray-700 hover:text-blue-500" 
+              data-indicador="${indicador}" 
+              data-tipo="${key}"
+            >
+              ${value}
+            </span>
+          </div>
+        `;
+      }
+
+      goalsList.innerHTML += `
+        <div class="border rounded-lg shadow-sm p-4 bg-gray-50 mb-3">
+          <h5 class="text-md font-semibold text-gray-700 mb-3">${indicador}</h5>
+          <div class="flex flex-col gap-2 text-sm text-gray-800">
+            ${metasHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    if (window.feather) feather.replace();
+  }
+  /* ============================================================================== */
+  // Render metas filtradas
+  function renderMetas(equipe) {
+    const metasFiltradas = {};
+    const indicadores = indicadoresPorEquipe[equipe] || [];
+    for (const i of indicadores) {
+      if (metas[i]) metasFiltradas[i] = metas[i];
+    }
+    renderMetasCards(metasFiltradas);
+  }
+
+  // Edição inline de metas
+  document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("editable-value")) {
+      const span = e.target;
+      const currentValue = span.textContent;
+      const indicador = span.dataset.indicador;
+      const tipo = span.dataset.tipo;
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = currentValue;
+      input.className = "border rounded px-2 py-1 text-sm w-24 text-gray-800";
+      input.addEventListener("blur", () => {
+        span.textContent = input.value;
+        metas[indicador][tipo] = input.value;
+        localStorage.setItem(metasKey, JSON.stringify(metas));
+        span.classList.remove("hidden");
+        input.remove();
+      });
+      input.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") input.blur();
+      });
+
+      span.classList.add("hidden");
+      span.parentNode.appendChild(input);
+      input.focus();
+    }
+  });
